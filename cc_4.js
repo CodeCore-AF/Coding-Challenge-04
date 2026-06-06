@@ -71,4 +71,41 @@ function csTypeDiscount(subtotal, csType){
 };
 
 //Initalize 3 customers as array of objects
-let customers
+let customers = [
+    {
+        name: "Louise",
+        type:"student",
+        customerNum: 1,
+        cart:[["Blouse", 1],
+            ["Tablet", 0],
+            ["Apple Juice", 1],
+            ["Parmsean", 2],
+            ["Pillow", 3]],
+        checkoutTotal: 0
+    },{
+        name: "",
+        type:"",
+        customerNum: 2,
+        cart:[["Blouse", 0],
+            ["Tablet", 0],
+            ["Apple Juice", 0],
+            ["Parmsean", 0],
+            ["Pillow", 0]],
+        checkoutTotal: 0
+    },{
+        name: "",
+        type:"",
+        customerNum: 3,
+        cart:[["Blouse", 0],
+            ["Tablet", 0],
+            ["Apple Juice", 0],
+            ["Parmsean", 0],
+            ["Pillow", 0]],
+        checkoutTotal: 0
+    }
+];
+
+//For of loop to calculate and log customer totals
+for (entry of customers){
+    entry.checkoutTotal = inventory
+}
