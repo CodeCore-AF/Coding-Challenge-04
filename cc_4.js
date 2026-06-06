@@ -32,3 +32,23 @@ let inventory = [
     }
 ];
 
+//for... of loop to dynamically apply discount based on category.
+for (item of inventory){
+    switch (item.category){
+        case "electronics":
+            item.price *= (1 - 0.20);
+            break;
+        case "apparel":
+            item.price *= (1 - 0.15);
+            break;
+        case ("groceries"):
+            item.price *= (1 - 0.10);
+            break;
+        case ("household"):
+            item.price *= (1 - 0.10);
+            break;
+        default:
+            //no change in price.
+            break;
+    }
+}
