@@ -50,5 +50,25 @@ for (item of inventory){
         default:
             //no change in price.
             break;
-    }
-}
+    };
+};
+
+//Initialize customerType variable
+let customerType = "student"
+
+//function to determine addtional discounts depending on the customer type.
+function csTypeDiscount(subtotal, csType){
+    if (csType === "senior"){
+        subtotal *= (1 - 0.07);
+        return subtotal;
+    } if (csType === "student") {
+        subtotal *= (1 - 0.05);
+        return subtotal;
+    } else {
+        return subtotal;
+        //no extra discount
+    };
+};
+
+//Initalize 3 customers as array of objects
+let customers
