@@ -18,7 +18,7 @@ let inventory = [
         inventoryCT:20
 
     }, {
-        name:"Parmsean Cheese",
+        name:"Parmsean",
         category:"groceries",
         price:3.49,
         inventoryCT:15
@@ -53,15 +53,13 @@ for (item of inventory){
     };
 };
 
-//Initialize customerType variable
-let customerType = "student"
 
 //function to determine addtional discounts depending on the customer type.
 function csTypeDiscount(subtotal, csType){
-    if (csType === "senior"){
+    if (csType == "senior"){
         subtotal *= (1 - 0.07);
         return subtotal;
-    } if (csType === "student") {
+    } if (csType == "student"){
         subtotal *= (1 - 0.05);
         return subtotal;
     } else {
@@ -105,7 +103,29 @@ let customers = [
     }
 ];
 
+
 //For of loop to calculate and log customer totals
 for (entry of customers){
-    entry.checkoutTotal = inventory
+    //entry is the customer object
+    //loop to run through each item in the customer cart
+    for (cartItem of entry.cart){
+        //loop to run through inventory and compare to cart item
+        for (inventoryItem of inventory){
+            if (cartItem[0] === inventoryItem.name){
+                let priceXVolume = (inventoryItem.price * cartItem[1])
+                entry.checkoutTotal += priceXVolume
+                console.log(`${entry.name} has ${cartItem[1]} of ${cartItem[0]}, priced at $${inventoryItem.price.toFixed(2)}\n ${entry.name}'s current total is: $${entry.checkoutTotal.toFixed(2)}`);
+                if (entry.csType == ""){
+                    console.log("No customer type discounts are applicable");
+                }else{
+                    console.log(`After ${entry.type} discount: $${csTypeDiscount(priceXVolume, entry.type)}`)
+                }
+                    
+            }
+        }
+    }
+    //Final discount depending on customer type
+    entry.checkoutTotal = csTypeDiscount(entry.checkoutTotal, entry.type);
+    console.log(`After all applicable discounts, ${entry.name}'s final checkout total: ${entry.checkoutTotal.toFixed(2)}\n`);
 }
+
