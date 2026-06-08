@@ -103,25 +103,25 @@ let customers = [
             ["Pillow", 3]],
         checkoutTotal: 0
     },{
-        name: "",
+        name: "Sarah",
         type:"",
         customerNum: 2,
-        cart:[["Blouse", 0],
-            ["Tablet", 0],
-            ["Apple Juice", 0],
-            ["Parmsean", 0],
+        cart:[["Blouse", 2],
+            ["Tablet", 1],
+            ["Apple Juice", 1],
+            ["Parmsean", 5],
             ["Pillow", 0]],
         checkoutTotal: 0
     },{
-        name: "",
-        type:"",
+        name: "Mary",
+        type:"senior",
         customerNum: 3,
-        cart:[["Blouse", 0],
-            ["Tablet", 0],
-            ["Apple Juice", 0],
-            ["Parmsean", 0],
-            ["Pillow", 0]],
-        checkoutTotal: 0
+        cart:[["Blouse", 3],
+            ["Tablet", 1],
+            ["Apple Juice", 2],
+            ["Parmsean", 5],
+            ["Pillow", 1]],
+        checkoutTotal:0
     }
 ];
 
@@ -140,7 +140,7 @@ for (entry of customers){
                 if (entry.csType == ""){
                     console.log("No customer type discounts are applicable");
                 }else{
-                    console.log(`After ${entry.type} discount: $${csTypeDiscount(priceXVolume, entry.type)}`)
+                    console.log(`After ${entry.type} discount: $${csTypeDiscount(priceXVolume, entry.type).toFixed(2)}`)
                 }
                 //Update count in inventory
                 inventoryItem.inventoryCT -=cartItem[1];
