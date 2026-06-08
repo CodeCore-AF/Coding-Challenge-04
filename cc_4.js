@@ -31,6 +31,28 @@ let inventory = [
 
     }
 ];
+//
+//Negative inventory that is updated with customer purchases
+//t inventorySold = [
+//  {
+//      name:"Blouse",
+//      soldCT:0
+//  }, {
+//      name:"Tablet",
+//      soldCT:0
+//  }, {
+//      name:"Apple Juice",
+//      soldCT:0
+//  }, {
+//      name:"Parmsean",
+//      soldCT:0
+//  }, {
+//      name:"Pillow",
+//      soldCT:0
+//  }
+//
+
+
 
 //for... of loop to dynamically apply discount based on category.
 for (item of inventory){
@@ -120,6 +142,8 @@ for (entry of customers){
                 }else{
                     console.log(`After ${entry.type} discount: $${csTypeDiscount(priceXVolume, entry.type)}`)
                 }
+                //Update count in inventory
+                inventoryItem.inventoryCT -=cartItem[1];
                     
             }
         }
@@ -129,3 +153,12 @@ for (entry of customers){
     console.log(`After all applicable discounts, ${entry.name}'s final checkout total: ${entry.checkoutTotal.toFixed(2)}\n`);
 }
 
+//Use object.entries log final inventories.
+console.log('\nEnd of Day Inventory:');
+for (product of inventory){
+    for (const [key, value] of Object.entries(product)){
+        if (key == "inventoryCT"){
+            console.log(`${product.name} : ${value}`);
+        }
+    }
+}
